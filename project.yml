@@ -1,0 +1,79 @@
+name: ScooterScouter
+options:
+  bundleIdPrefix: ch.scooterscouter
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    # No DEVELOPMENT_TEAM committed — contributors set their own in Xcode.
+
+targets:
+  ScooterScouter:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.scooterscouter.app
+        TARGETED_DEVICE_FAMILY: "1"      # iPhone only
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Scooter Scouter
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleIconName: AppIcon
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        ITSAppUsesNonExemptEncryption: false
+        NSLocationWhenInUseUsageDescription: "Scooter Scouter uses your location to show the nearest rentable scooters and e-bikes around you."
+        LSApplicationQueriesSchemes:
+          - limebike
+          - voiapp
+          - bolt
+          - bird
+          - com.ridedott.rider
+          - nextbike
+          - donkey
+
+  ScooterScouterUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: ScooterScouter
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.scooterscouter.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ScooterScouter
+
+schemes:
+  ScooterScouter:
+    build:
+      targets:
+        ScooterScouter: all
+        ScooterScouterUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - ScooterScouterUITests
+    run:
+      config: Debug
+    archive:
+      config: Release
